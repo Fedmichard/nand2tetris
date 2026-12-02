@@ -1,13 +1,23 @@
 /**
- * And gate:
- * if (a and b) out = 1, else out = 0 
+ * Mux gate:
+ * if (sel == 0) out = a, else out = b 
  */
 CHIP Mux {
     IN a, b, sel;
     OUT out;
 
     PARTS:
-    OR
-    AND
-    OR
+    Not(in = sel, out = nsel);
+    Not(in = a, out = na);
+    Not(in = b, out = nb);
+    And(a = nsel, b = a, out = w1);
+    And(a = sel, b = na, out = w2);
+    And(a = sel, b = a, out = w3);
+    And(a = w1, b = nb, out = x1);
+    And(a = w1, b = b, out = x2);
+    And(a = w2, b = b, out = x3);
+    And(a = w3, b = b, out = x4);
+    Or(a = x1, b = x2, out = z1);
+    Or(a = z1, b = x3, out = z2);
+    Or(a = z2, b= x4, out = out);
 }
