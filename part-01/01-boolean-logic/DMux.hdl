@@ -1,6 +1,7 @@
 /**
  * DMux gate:
  * if (sel == 0) a = in, else b = in
+ * ?
  */
 CHIP DMux {
     IN sel, in;
