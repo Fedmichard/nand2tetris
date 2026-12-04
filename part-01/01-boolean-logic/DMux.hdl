@@ -8,7 +8,7 @@ CHIP DMux {
     OUT a, b;
 
     PARTS:
-    Not(in = in, out = w1);
-    And(a = sel, b = w1, out = a);
+    Not(in = sel, out = nsel);
+    And(a = nsel, b = in, out = a);
     And(a = sel, b = in, out = b);
 }
