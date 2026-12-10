@@ -11,4 +11,6 @@ CHIP FullAdder {
         carry;   // Left bit of a + b + c
 
     PARTS:
+    Adder(a = a, b = b, carry = gt, sum = ht);
+    Adder(a = ht, b = c, carry = carry, sum = sum);
 }
