@@ -5,12 +5,14 @@
 /**
  * Computes the sum of three bits.
  */
+
 CHIP FullAdder {
-    IN a, b, c;  // 1-bit inputs
-    OUT sum,     // Right bit of a + b + c
-        carry;   // Left bit of a + b + c
+    IN a, b, c; // 1-bit inputs
+    OUT sum, // Right bit of a + b + c
+    carry; // Left bit of a + b + c
 
     PARTS:
-    Adder(a = a, b = b, carry = gt, sum = ht);
-    Adder(a = ht, b = c, carry = carry, sum = sum);
+    HalfAdder(a= a, b= b, sum= gs, carry= gc);
+    HalfAdder(a= c, b= gs, sum= sum, carry= gcc);
+    Or(a= gc, b= gcc, out= carry);
 }
