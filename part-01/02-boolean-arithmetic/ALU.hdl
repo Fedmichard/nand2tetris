@@ -41,5 +41,45 @@ CHIP ALU {
         ng;      // if (out < 0)  equals 1, else 0
 
     PARTS:
-    //// Replace this comment with your code.
+    // ZX
+    Not16(in= x, out= negatex);
+    Add16(a= x, b= negatex, out= maxbitx);
+    Not16(in= maxbitx, out= zxoutput);
+    // Mux Gate 1 (X)
+    Mux16(a= x, b= zxoutput, sel= zx, out= zxfinal);
+    // NX
+    Not16(in= zxfinal, out= zxfinalng);
+    // Mux Gate 2 (X)
+    Mux16(a= zxfinal, b= zxfinalng, sel= nx, out= nxfinal);
+    // ZY
+    Not16(in= y, out= negatey);
+    Add16(a= y, b= negatey, out= maxbity);
+    Not16(in= maxbity, out= zyoutput);
+    // Mux Gate 3 (Y)
+    Mux16(a= y, b= zyoutput, sel= zy, out= zyfinal);
+    // NY
+    Not16(in= zyfinal, out= zyfinalng);
+    // Mux Gate 4 (Y)
+    Mux16(a= zyfinal, b= zyfinalng, sel= ny, out= nyfinal);
+    // F (0)
+    And16(a= nxfinal, b= nyfinal, out= f0);
+    // F (1)
+    Add16(a= nxfinal, b= nyfinal, out= f1);
+    // Mux Gate 5 (F)
+    Mux16(a= f0, b= f1, sel= f, out= ffinal);
+    // NO
+    Not16(in= ffinal, out= ffinalng);
+    // Mux Gate 6 (NO)
+    Mux16(a= ffinal, b= ffinalng, sel= no, out[0..7]= output1);
+    Mux16(a= ffinal, b= ffinalng, sel= no, out[8..15]= output2);
+    Mux16(a= ffinal, b= ffinalng, sel= no, out[15]= output3);
+    // Mux Gate 6 (NO)
+    Mux16(a= ffinal, b= ffinalng, sel= no, out= out);
+    // ZR
+    Or8Way(in= output1, out= zr1);
+    Or8Way(in= output2, out= zr2);
+    Or(a= zr1, b= zr2, out= zrn);
+    Not(in= zrn, out= zr);
+    // NG
+    And(a= output3, b= true, out= ng);
 }
