@@ -14,4 +14,6 @@ CHIP Bit {
 
     PARTS:
     //// Replace this comment with your code.
+    Mux(a= outs, b= in, sel= load, out= dff);
+    DFF(in= dff, out= outs, out= out);
 }
